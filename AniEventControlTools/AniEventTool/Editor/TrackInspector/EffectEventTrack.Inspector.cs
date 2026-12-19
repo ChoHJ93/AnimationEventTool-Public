@@ -17,8 +17,8 @@ namespace AniEventTool.Editor
         }
 
         const string undoName = "AnimEventTool-EffectTrack-Inspector";
-        const string lifeTimeTooltip = "�ִϸ��̼��� ��ȯ �� ����Ʈ ��Ȱ��ȭ �� �� ������ ��";
-        readonly string deactiveTypeToolTip = $"Loop ��ƼŬ�� ��Ȱ�� ȭ �� �� Ÿ��.\n {DeavtiveType.SetActive}: ������Ʈ�� ��Ȱ��ȭ \n{DeavtiveType.LoopValue} : loop ���� off ó��";
+        const string lifeTimeTooltip = "애니메이션이 전환 시 이펙트 비활성화 할 때 까지의 초";
+        readonly string deactiveTypeToolTip = $"Loop 파티클을 비활성 화 할 때 타입.\n {DeavtiveType.SetActive}: 오브젝트를 비활성화 \n{DeavtiveType.LoopValue} : loop 값을 off 처리";
 
         EffectEventTrack tgt = null;
 

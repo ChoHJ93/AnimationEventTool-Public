@@ -72,7 +72,7 @@ namespace AniEventTool.Editor.ProjectRelated
             EditorGUILayout.BeginHorizontal();
             GUIStyle labelStyle = EditorStyles.boldLabel;
             labelStyle.normal.textColor = Color.yellow;
-            EditorGUILayout.LabelField("�̺�Ʈ ����", labelStyle, GUILayout.Width(EditorGUIUtility.labelWidth));
+            EditorGUILayout.LabelField("이벤트 종류", labelStyle, GUILayout.Width(EditorGUIUtility.labelWidth));
             selectedIndex = EditorGUILayout.Popup(selectedIndex, displayedOptions.ToArray());
             EditorGUILayout.EndHorizontal();
 
@@ -87,14 +87,14 @@ namespace AniEventTool.Editor.ProjectRelated
 
         private void DrawGUI_NextSkill()
         {
-            CustomEditorUtil.AutoWrapLabelField("���̺�� ���� ��ų(Next Skill ID) ���� �ִٸ� ���� Ű �Է� �� ���� ��ų�� ����");
+            CustomEditorUtil.AutoWrapLabelField("테이블에 다음 스킬(Next Skill ID) 값이 있다면 동일 키 입력 시 다음 스킬이 사용됨");
         }
 
         private void DrawGUI_EnableMove()
         {
-            GUIContent cancelSkillLabel = new GUIContent("��ų ���");
+            GUIContent cancelSkillLabel = new GUIContent("스킬 취소");
             EditorGUILayout.PropertyField(bCancelSkill, cancelSkillLabel);
-            string message = bCancelSkill.boolValue ? "�ִϸ��̼��� ���ݵ� '������� ��ų ���' �� �̵� ����" : "��ų ��� �߿� �̵� Ű �Է��� ���� �̵� ����";
+            string message = bCancelSkill.boolValue ? "애니메이션이 동반된 '사용중인 스킬 취소' 후 이동 가능" : "스킬 사용 중에 이동 키 입력을 통해 이동 가능";
             CustomEditorUtil.AutoWrapLabelField(message);
         }
     }

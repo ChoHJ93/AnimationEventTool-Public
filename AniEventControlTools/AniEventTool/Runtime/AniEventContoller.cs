@@ -181,7 +181,7 @@ namespace AniEventTool
                 }
 #if UNITY_EDITOR
                 if (info.clip == null)
-                    Debug.LogError($"<color=orange>json �������� Ŭ���� ���� �̸��� Ŭ���� ã�� �� �����ϴ�!</color>\n<color=magenta>{gameObject.name} - State : {info.stateName} / Ani Clip : {info.clipName}</color>");
+                    Debug.LogError($"<color=orange>json 데이터의 클립과 같은 이름의 클립을 찾을 수 없습니다!</color>\n<color=magenta>{gameObject.name} - State : {info.stateName} / Ani Clip : {info.clipName}</color>");
 #endif
                 m_dicHashToAnimInfo.Add(stateHash, info);
             }
@@ -201,7 +201,7 @@ namespace AniEventTool
                 {
                     if (m_dicBone.ContainsKey(bones[i].name))
                     {
-                        Debug.Log($"<color=yellow>{rootTr.parent.gameObject.name} ���Ͽ� �ߺ��� �̸��� ���� �����մϴ�! -> {bones[i].name}\n�𵨸� ���ҽ��� �� �̸� ������ �ʿ��մϴ�.</color>");
+                        Debug.Log($"<color=yellow>{rootTr.parent.gameObject.name} 파일에 중복된 이름의 본이 존재합니다! -> {bones[i].name}\n모델링 리소스의 본 이름 수정이 필요합니다.</color>");
                         continue;
                     }
                     m_dicBone.Add(bones[i].name, bones[i]);
@@ -261,7 +261,7 @@ namespace AniEventTool
 
             int currentStateHash = currentStateInfo.shortNameHash;
             int nextStateHash = nextStateInfo.shortNameHash;
-            float currentStateTime = (Mathf.Min(currentStateInfo.normalizedTime, 0.999f)) % 1; // ���� ������Ʈ�� ��� �ð�
+            float currentStateTime = (Mathf.Min(currentStateInfo.normalizedTime, 0.999f)) % 1; // 현재 스테이트의 재생 시간
             float stateSpeed = currentStateInfo.speed * currentStateInfo.speedMultiplier;
 
 
@@ -270,7 +270,7 @@ namespace AniEventTool
                 currentStateHash = nextStateHash;
                 currentStateTime = nextStateInfo.normalizedTime % 1;
                 stateSpeed = nextStateInfo.speed * nextStateInfo.speedMultiplier;
-                //Debug.Log("<color=yellow>�ִϸ��̼� ������Ʈ ����� ����!</color> ���� ������Ʈ Hash : " + m_dicHashToAnimInfo[nextStateHash].stateName);
+                //Debug.Log("<color=yellow>애니메이션 스테이트 블랜딩 시작!</color> 다음 스테이트 Hash : " + m_dicHashToAnimInfo[nextStateHash].stateName);
             }
             bool moveToNextState = currentStateHash != lastStateHash;
             bool replaySameState = currentStateHash == lastStateHash && currentStateTime < lastStateTime;
@@ -297,14 +297,14 @@ namespace AniEventTool
                     m_CurrentEventGroup = eventGroup;
                     m_stateOriginSpeed = stateSpeed;
                     OnPlayAni();
-                    //Debug.Log("<color=green>�ִϸ��̼� ������Ʈ ����� �Ǵ� ��� �ð� �ʱ�ȭ��!</color> ���� ������Ʈ: " + currentAnimInfo.stateName);
+                    //Debug.Log("<color=green>애니메이션 스테이트 변경됨 또는 재생 시간 초기화됨!</color> 현재 스테이트: " + currentAnimInfo.stateName);
                 }
                 else
                 {
                     m_CurrentAnimInfo = null;
                     m_CurrentEventGroup = null;
                     m_stateOriginSpeed = 1;
-                    //Debug.Log("<color=yellow>�ִϸ��̼� ������Ʈ �����! ���� ������Ʈ �̸��� ã�� �� �����ϴ�.</color>");
+                    //Debug.Log("<color=yellow>애니메이션 스테이트 변경됨! 현재 스테이트 이름을 찾을 수 없습니다.</color>");
                 }
 
                 OnAniStateChange?.Invoke(exitType);
@@ -315,7 +315,7 @@ namespace AniEventTool
             }
 
 #if USE_CorrectionValue
-            float correctionValue = 0.1f * (m_CurrentAnimInfo?.inverseClipLength ?? 0);//����������  m_Animator.GetCurrentAnimatorStateInfo(0).normalizedTime���� 0.03~0.1���� ������ �־ ����ϴ� ���� ��
+            float correctionValue = 0.1f * (m_CurrentAnimInfo?.inverseClipLength ?? 0);//간헐적으로  m_Animator.GetCurrentAnimatorStateInfo(0).normalizedTime에서 0.03~0.1정도 오차가 있어서 사용하는 보정 값
             lastStateTime = Mathf.Max(0, currentStateTime - correctionValue);//0.1f);
 #else
             lastStateTime = currentStateTime;
@@ -683,7 +683,7 @@ namespace AniEventTool
 
                     if (detectAngle <= 0 || angle <= detectAngle * 0.5f)
                     {
-                        //��, ���� ���� ��� ��� ����
+                        //벽, 땅에 막힌 경우 대상 제외
                         if (Physics.Raycast(ColliderCenter, dir, out RaycastHit rayHit, dir.magnitude, blockableLayerMask))
                             continue;
                         dist = Vector3.Distance(controllerTr.position, targetTr.position);
@@ -884,11 +884,11 @@ namespace AniEventTool
                 if (m_dicHashToAnimInfo.TryGetValue(currentStateHash, out InGameAniInfo currentAnimInfo)
                     && m_dicHashToAnimInfo.TryGetValue(editor_LastStateHash, out InGameAniInfo lastAnimInfo))
                 {
-                    Debug.Log($"<color=green>�ִϸ��̼� ������Ʈ �����!</color> : {currentAnimInfo.stateName} -> {lastAnimInfo.stateName}");
+                    Debug.Log($"<color=green>애니메이션 스테이트 변경됨!</color> : {currentAnimInfo.stateName} -> {lastAnimInfo.stateName}");
                 }
                 else
                 {
-                    Debug.Log("<color=red>�ִϸ��̼� ������Ʈ �����! ���� ������Ʈ �̸��� ã�� �� �����ϴ�.</color>");
+                    Debug.Log("<color=red>애니메이션 스테이트 변경됨! 현재 스테이트 이름을 찾을 수 없습니다.</color>");
                 }
                 editor_LastStateHash = currentStateHash;
             }

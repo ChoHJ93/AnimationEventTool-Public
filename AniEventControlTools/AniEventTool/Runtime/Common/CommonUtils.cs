@@ -14,8 +14,8 @@ namespace AniEventTool
     public static class CommonUtil
     {
         /// <summary>
-        /// [Editor������ ���] baseType�� ��� �Ļ� Ÿ���� �����ɴϴ�. (�ٴܰ� ����� ���ܸ�, �߻� ����)
-        /// <para>** ��������� ������</para>
+        /// [Editor에서만 사용] baseType의 모든 파생 타입을 가져옵니다. (다단계 상속의 말단만, 추상 제외)
+        /// <para>** 상대적으로 가벼움</para>
         /// </summary>
         /// <param name="baseType"></param>
         /// <param name="extraExcludes"></param>
@@ -39,8 +39,8 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// [��Ÿ�ӿ��� ���] baseType�� ��� �Ļ� Ÿ���� �����ɴϴ�. (�ٴܰ� ����� ���ܸ�, �߻� ����) 
-        /// <para>** ���ſ�</para>
+        /// [런타임에서 사용] baseType의 모든 파생 타입을 가져옵니다. (다단계 상속의 말단만, 추상 제외) 
+        /// <para>** 무거움</para>
         /// </summary>
         /// <param name="baseType"></param>
         /// <param name="fromEntireSolution"></param>
@@ -55,7 +55,7 @@ namespace AniEventTool
 
             var excluded = new HashSet<Type>(extraExcludes ?? Array.Empty<Type>())
         {
-            baseType,              // �ڱ� �ڽ� ����
+            baseType,              // 자기 자신 제외
             typeof(AniEventGroup)
         };
 
@@ -97,8 +97,8 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// baseType�� ��� �Ļ� Ÿ���� �����ɴϴ�. (�ٴܰ� ��� ����, �߻� ����)
-        /// <para>** ���ſ�</para>
+        /// baseType의 모든 파생 타입을 가져옵니다. (다단계 상속 포함, 추상 제외)
+        /// <para>** 무거움</para>
         /// </summary>
         /// <param name="baseType"></param>
         /// <param name="fromEntireSolution"></param>

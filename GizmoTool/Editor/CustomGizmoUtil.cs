@@ -724,18 +724,18 @@ namespace GizmoTool
         {
             List<Vector3> points = new List<Vector3>();
 
-            // ∫Œ√§≤√¿« æÁ ≥°¡° ∞ËªÍ
+            // Î∂ÄÏ±ÑÍº¥Ïùò Ïñë ÎÅùÏ†ê Í≥ÑÏÇ∞
             Vector3 directionRight = Quaternion.Euler(0, angle * 0.5f, 0) * baseDir;
             Vector3 directionLeft = Quaternion.Euler(0, -angle * 0.5f, 0) * baseDir;
 
             Vector3 pointRight = directionRight * radius + startingPoint;
             Vector3 pointLeft = directionLeft * radius + startingPoint;
 
-            // æÁ ≥°¡° √ﬂ∞°
+            // Ïñë ÎÅùÏ†ê Ï∂îÍ∞Ä
             points.Add(pointRight);
             points.Add(pointLeft);
 
-            // ¡ﬂ∞£ ¡°µÈ ∞ËªÍ
+            // Ï§ëÍ∞Ñ Ï†êÎì§ Í≥ÑÏÇ∞
             float segmentAngle = angle / (count + 1);
             for (int i = 0; i <= count + 1; i++)
             {

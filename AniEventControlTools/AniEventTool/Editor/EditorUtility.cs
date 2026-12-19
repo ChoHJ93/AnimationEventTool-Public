@@ -85,15 +85,15 @@ using System.Reflection;
 
         static IEnumerator DisplayProgressBarRoutine()
         {
-            // �ε� �˾� ǥ��
+            // 로딩 팝업 표시
             EditorUtility.DisplayProgressBar("Saving", "Saving data to JSON...", 0.5f);
 
             yield return new WaitForSeconds(1f);
 
-            // �ε� �˾� �ݱ�
+            // 로딩 팝업 닫기
             EditorUtility.ClearProgressBar();
 
-            // ���� �����ͺ��̽� ����
+            // 에셋 데이터베이스 갱신
             AssetDatabase.Refresh();
         }
     }

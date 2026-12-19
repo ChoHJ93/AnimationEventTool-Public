@@ -121,7 +121,7 @@ namespace AniEventTool
                     int subMeshCount = meshInfo.bakedMesh.subMeshCount;
                     for (int i = 0; i < subMeshCount; i++)
                     {
-                        //�ӽ�
+                        //임시
                         Material newMaterialInstance = new Material(meshInfo.materials[i]);
                         if (skinnedMesh.name.Contains("face", StringComparison.OrdinalIgnoreCase) && newMaterialInstance.HasProperty("_IsEye"))
                             newMaterialInstance.SetInt("_IsEye", 1);
@@ -174,7 +174,7 @@ namespace AniEventTool
                     string boneName = bones[i].name;
                     if (m_dicBone.ContainsKey(bones[i].name))
                     {
-                        Debug.Log($"<color=yellow>{m_root.parent.gameObject.name} ���Ͽ� �ߺ��� �̸��� ���� �����մϴ�! -> {boneName}\n�𵨸� ���ҽ��� �� �̸� ������ �ʿ��մϴ�.</color>");
+                        Debug.Log($"<color=yellow>{m_root.parent.gameObject.name} 파일에 중복된 이름의 본이 존재합니다! -> {boneName}\n모델링 리소스의 본 이름 수정이 필요합니다.</color>");
                         continue;
                     }
                     m_dicBone.Add(boneName, bones[i]);
@@ -348,14 +348,14 @@ namespace AniEventTool
             AnimInfo animInfo;
             if (Editor_TryGetAniInfo(selection, out animInfo) == false)
             {
-                Debug.LogError($"ĳ���� �̺�Ʈ ������ : �ִϸ��̼� Ŭ���� �ش��ϴ� �̺�Ʈ�� �о�� �� �����ϴ�.");
+                Debug.LogError($"캐릭터 이벤트 에디터 : 애니메이션 클립에 해당하는 이벤트를 읽어올 수 없습니다.");
                 return null;
             }
 
             AnimationClip clip;
             if (Editor_TryGetAnimationClip(selection, out clip) == false)
             {
-                Debug.LogError($"ĳ���� �̺�Ʈ ������ : �ִϸ��̼� Ŭ���� �о�� �� �����ϴ�.");
+                Debug.LogError($"캐릭터 이벤트 에디터 : 애니메이션 클립을 읽어올 수 없습니다.");
                 return null;
             }
 
@@ -369,14 +369,14 @@ namespace AniEventTool
             stateInfo = null;
             if (Editor_TryGetAniInfo(selection, out animInfo) == false)
             {
-                Debug.LogError($"ĳ���� �̺�Ʈ ������ : �ִϸ��̼� Ŭ���� �ش��ϴ� �̺�Ʈ�� �о�� �� �����ϴ�.");
+                Debug.LogError($"캐릭터 이벤트 에디터 : 애니메이션 클립에 해당하는 이벤트를 읽어올 수 없습니다.");
                 return false;
             }
 
             AnimationClip clip;
             if (Editor_TryGetAnimationClip(selection, out clip) == false)
             {
-                Debug.LogError($"ĳ���� �̺�Ʈ ������ : �ִϸ��̼� Ŭ���� �о�� �� �����ϴ�.");
+                Debug.LogError($"캐릭터 이벤트 에디터 : 애니메이션 클립을 읽어올 수 없습니다.");
                 return false;
             }
 
@@ -387,7 +387,7 @@ namespace AniEventTool
         {
             if (key == null)
             {
-                Debug.LogError($"<color=orange>Animation State ������ Null �Դϴ�.</color>");
+                Debug.LogError($"<color=orange>Animation State 정보가 Null 입니다.</color>");
                 return;
             }
 
@@ -395,12 +395,12 @@ namespace AniEventTool
             AnimInfo matchedInfo = searchResult.Key;
             if (matchedInfo == null || matchedInfo == default)
             {
-                Debug.LogError($"<color=yellow>Animation State ������ ��ġ���� �ʽ��ϴ�. {key.stateName} Animation State ������ ã�� �� �����ϴ�.</color>");
+                Debug.LogError($"<color=yellow>Animation State 정보가 일치하지 않습니다. {key.stateName} Animation State 정보를 찾을 수 없습니다.</color>");
                 return;
             }
             else if (matchedInfo.clipName.Equals(key.clipName) == false)
             {
-                Debug.LogError($"<color=yellow>Animation State ������ ��ġ���� �ʽ��ϴ�. {key.stateName} State�� Clip ������ �ٸ��ϴ�.</color>");
+                Debug.LogError($"<color=yellow>Animation State 정보가 일치하지 않습니다. {key.stateName} State의 Clip 파일이 다릅니다.</color>");
                 return;
             }
 
@@ -455,7 +455,7 @@ namespace AniEventTool
                 float duration = editor_curMoveEvent.duration;
                 Editor_UpdateTransform_Constant(time, dir, speed, duration);
             }
-            //else if (�� ���ӵ� ��� ��)
+            //else if (등 가속도 운동일 때)
             //{
             //    float moveSpeed = ;
             //    float reduceDelta = ;
@@ -472,11 +472,11 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// ��ӿ
+        /// 등속운동
         /// </summary>
         /// <param name="time"></param>
-        /// <param name="moveSpeed">���� �ӵ�</param>
-        /// <param name="duration">�̵��ð� (* �ð��� �� �Ǳ� �� �ӵ��� 0�� �����ϸ� ����)</param>
+        /// <param name="moveSpeed">시작 속도</param>
+        /// <param name="duration">이동시간 (* 시간이 다 되기 전 속도가 0에 도달하면 정지)</param>
         protected void Editor_UpdateTransform_Constant(float time, Vector3 direction, float moveSpeed, float duration)
         {
             float t = Mathf.Min(time, duration);
@@ -486,12 +486,12 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// ��ӵ� �̵�
+        /// 등가속도 이동
         /// </summary>
         /// <param name="currentTime"></param>
-        /// <param name="moveSpeed">���� �ӵ�</param>
-        /// <param name="reduceDelta">fixed update �� ƽ�� �ӵ� ��ȭ��</param>
-        /// <param name="duration">�̵� �ð� (* �ð��� �� �Ǳ� �� �ӵ��� 0�� �����ϸ� ����)</param>
+        /// <param name="moveSpeed">시작 속도</param>
+        /// <param name="reduceDelta">fixed update 한 틱당 속도 변화량</param>
+        /// <param name="duration">이동 시간 (* 시간이 다 되기 전 속도가 0에 도달하면 정지)</param>
         protected void Editor_UpdateTransform_UniAccele(float time, Vector3 direction, float moveSpeed, float duration, float reduceDelta)
         {
             float t = Mathf.Min(time, duration);
@@ -632,7 +632,7 @@ namespace AniEventTool
                 return;
 
             string stateName = m_dicAniStateNames[nextStateInfo.shortNameHash];
-            //Debug.Log("<color=yellow>�ִϸ��̼� ������Ʈ ����� �Ǵ� ��� �ð� �ʱ�ȭ��!</color> ���� ������Ʈ: " + stateName);
+            //Debug.Log("<color=yellow>애니메이션 스테이트 변경됨 또는 재생 시간 초기화됨!</color> 현재 스테이트: " + stateName);
         }
         #endregion
     }

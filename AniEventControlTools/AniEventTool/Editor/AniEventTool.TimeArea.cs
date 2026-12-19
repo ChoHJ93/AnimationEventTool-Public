@@ -175,8 +175,8 @@ namespace AniEventTool.Editor
                 {
                     SetPlaying(false);
                     m_State.time = Math.Max(0.0, GetSnappedTimeAtMousePosition(Event.current.mousePosition, m_State.frameRate));
-                    m_IsCursorDragging = true; // �巡�� ����
-                    Event.current.Use(); // �̺�Ʈ �Һ�
+                    m_IsCursorDragging = true; // 드래그 시작
+                    Event.current.Use(); // 이벤트 소비
                 }
 
             }
@@ -194,13 +194,13 @@ namespace AniEventTool.Editor
             if (Event.current.type == EventType.MouseDrag && draggingArea.Contains(Event.current.mousePosition))
             {
                 m_State.time = Math.Max(0.0, GetSnappedTimeAtMousePosition(Event.current.mousePosition, m_State.frameRate));
-                Event.current.Use(); // �̺�Ʈ �Һ�
+                Event.current.Use(); // 이벤트 소비
             }
             else if (Event.current.type == EventType.MouseUp)
             {
-                m_IsCursorDragging = false; // �巡�� ����
+                m_IsCursorDragging = false; // 드래그 종료
                 m_State.time = m_State.time;
-                Event.current.Use(); // �̺�Ʈ �Һ�
+                Event.current.Use(); // 이벤트 소비
             }
         }
 

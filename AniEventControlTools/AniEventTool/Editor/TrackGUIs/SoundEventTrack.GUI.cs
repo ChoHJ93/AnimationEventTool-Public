@@ -34,7 +34,7 @@ namespace AniEventTool.Editor
             base.DrawHeaderBG(rect, indent);
         }
 
-        //Sound Name ǥ��
+        //Sound Name 표시
         protected override void DrawTrackLabel(Rect rect, float allButtonWitdh)
         {
             //base.DrawTrackLabel(rect, allButtonWitdh);

@@ -122,7 +122,7 @@ namespace AniEventTool
                 SetPrefabObjectData(particlePrefab, out GameObject prefabInstance);
             }
 
-            keep = particleEvent.keep; //InitEffectObjectInstance ���� �����ϴ� �� ���� ������ �� �켱
+            keep = particleEvent.keep; //InitEffectObjectInstance 에서 설정하는 값 보다 데이터 값 우선
             detachOnEnd = particleEvent.detachOnEnd;
             detachTime = particleEvent.detachTime;
             manualDetach = detachTime > 0;
@@ -140,7 +140,7 @@ namespace AniEventTool
         {
             if(!aniEvent.HasEffectComponent(originalPrefab))
             {
-                Debug.Log($"<color=yellow>{originalPrefab.name} ������ ���Ͽ��� {typeof(ParticleSystem).Name} ������Ʈ�� ã�� �� �����ϴ�. \n������ Ÿ�ӿ��� �ùķ��̼� ���� �ʽ��ϴ�. (��Ÿ�ӿ����� ������ ��)</color>");
+                Debug.Log($"<color=yellow>{originalPrefab.name} 프리팹 파일에서 {typeof(ParticleSystem).Name} 컴포넌트를 찾을 수 없습니다. \n에디터 타임에서 시뮬레이션 되지 않습니다. (런타임에서는 생성만 됨)</color>");
                 base.SetPrefabObjectData(null, out prefabInstance, setEndTime);
                 return;
             }

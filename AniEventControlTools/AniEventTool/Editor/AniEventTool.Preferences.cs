@@ -34,7 +34,7 @@ namespace AniEventTool.Editor
             {
                 if (string.IsNullOrEmpty(settings.jsonDataPath))
                 {
-                    Debug.LogError($"json���� ���� ��θ� ã�� �� ��� Assets ������ �����");
+                    Debug.LogError($"json파일 저장 경로를 찾을 수 없어서 Assets 폴더에 저장됨");
                     return Application.dataPath;
                 }
                 string combinedPath = Path.Combine(Application.dataPath, settings.jsonDataPath);

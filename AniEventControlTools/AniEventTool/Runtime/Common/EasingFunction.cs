@@ -1,4 +1,9 @@
-﻿namespace AniEventTool.Editor
+﻿// Based on EasingFunctions by C.J. Kimberlin (MIT License), Copyright (c) 2019.
+// https://gist.github.com/cjddmut/d789b9eb78216998e95c
+// Easing equations: Copyright (c) 2001 Robert Penner (BSD License).
+// See THIRD_PARTY_NOTICES.md for the full license texts.
+
+namespace AniEventTool.Editor
 {
     using System.Collections;
     using System.Collections.Generic;

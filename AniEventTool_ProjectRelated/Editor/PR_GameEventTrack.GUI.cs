@@ -137,12 +137,12 @@ namespace AniEventTool.Editor.ProjectRelated
             switch (eventType)
             {
                 case eGameEventType.NextSkill:
-                    label.text = "���� ��ų";
+                    label.text = "다음 스킬";
                     labelWidth = 36;
                     break;
                 case eGameEventType.EnableMove:
-                    label.text = "�̵� ����";
-                    label.text += m_Track.cancelSkill ? " (��ų ���)" : "";
+                    label.text = "이동 가능";
+                    label.text += m_Track.cancelSkill ? " (스킬 취소)" : "";
                     labelWidth = 85;
                     break;
             }

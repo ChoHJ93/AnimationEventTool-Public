@@ -1,0 +1,21 @@
+# Normalize line endings in the repository
+* text=auto
+
+# C# source
+*.cs        text diff=csharp
+
+# Shaders
+*.shader    text
+*.cginc     text
+
+# Unity YAML / JSON assets
+*.meta      text eol=lf
+*.unity     text eol=lf
+*.prefab    text eol=lf
+*.asset     text eol=lf
+*.asmdef    text eol=lf
+
+# Binary
+*.png       binary
+*.jpg       binary
+*.gif       binary

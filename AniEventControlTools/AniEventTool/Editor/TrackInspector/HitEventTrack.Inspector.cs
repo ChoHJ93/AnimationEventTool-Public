@@ -11,7 +11,7 @@ namespace AniEventTool.Editor
     [CustomEditor(typeof(HitEventTrack))]
     public class HitEventTrack_Inspector : Editor_EventTrackInspector
     {
-        const string warningMessage_HitCountLimit = "Hit Count�� �ʹ� ª�� �������� �߻��˴ϴ�!\nHit Count ������ ���̰ų� LifeTime�� �÷��ּ���.";
+        const string warningMessage_HitCountLimit = "Hit Count가 너무 짧은 간격으로 발생됩니다!\nHit Count 갯수를 줄이거나 LifeTime을 늘려주세요.";
 
         HitEventTrack tgt = null;
 
@@ -96,7 +96,7 @@ namespace AniEventTool.Editor
 
         private void DrawGUI_HitType()
         {
-            EditorGUILayout.LabelField("�̺�Ʈ ���� ����", style_Bold);
+            EditorGUILayout.LabelField("이벤트 관련 설정", style_Bold);
             EditorGUILayout.PropertyField(eTargetTypeProp);
             EditorGUILayout.PropertyField(nLayerMaskProp);
             eTargetType targetType = (eTargetType)eTargetTypeProp.intValue;
@@ -141,12 +141,12 @@ namespace AniEventTool.Editor
 
             EditorGUILayout.PropertyField(bStiffEffect);
 
-            EditorGUILayout.LabelField("���� ǥ�� ����", style_Bold);
+            EditorGUILayout.LabelField("범위 표시 설정", style_Bold);
             EditorGUILayout.PropertyField(eGizmoStyleProp);
             fGizmoAlphaProp.floatValue = EditorGUILayout.Slider("Color Alpha", fGizmoAlphaProp.floatValue, 0, 1);
             fGizmoAlphaProp.floatValue = Mathf.Clamp01(fGizmoAlphaProp.floatValue);
 
-            EditorGUILayout.LabelField("���� ���� ����", style_Bold);
+            EditorGUILayout.LabelField("범위 관련 설정", style_Bold);
             EditorGUILayout.PropertyField(bAttachProp);
             EditorGUILayout.PropertyField(bFollowParentRotProp);
 
@@ -166,7 +166,7 @@ namespace AniEventTool.Editor
             }
             if (showWarning)
             {
-                EditorGUILayout.HelpBox("���� Capsule Ÿ���� ���� ǥ�ð� ����� ���� �ʽ��ϴ�!\nBoxŸ���� ������ּ���.", MessageType.Warning);
+                EditorGUILayout.HelpBox("현재 Capsule 타입은 범위 표시가 제대로 되지 않습니다!\nBox타입을 사용해주세요.", MessageType.Warning);
             }
 
             if (serializedObject.hasModifiedProperties)

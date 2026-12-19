@@ -62,7 +62,7 @@
             {
                 if (_objInstanceRootTr == null)
                 {
-                    _objInstanceRootTr = new GameObject("�̺�Ʈ ��").transform;
+                    _objInstanceRootTr = new GameObject("이벤트 툴").transform;
                     _objInstanceRootTr.gameObject.hideFlags = HideFlags.DontSave;
                 }
                 return _objInstanceRootTr;

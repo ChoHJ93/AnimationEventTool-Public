@@ -112,13 +112,13 @@ namespace AniEventTool.Editor
         [SerializeField] WindowState m_State = null;
         internal WindowState State => m_State;
 
-        [MenuItem("Tools/�ִ� �̺�Ʈ ������", false)]
+        [MenuItem("Tools/애니 이벤트 에디터", false)]
         public static void OpenEditorWindow()
         {
             if (m_Window == null)
             {
                 m_Window = GetWindow<AniEventToolWindow>(false, WindowTitle, true);
-                m_Window.minSize = new Vector2(512, 128); // �ּ� ũ�� 
+                m_Window.minSize = new Vector2(512, 128); // 최소 크기 
                 m_Window.Clear();
                 m_Window.Init();
             }
@@ -481,7 +481,7 @@ namespace AniEventTool.Editor
             prefabInstance.TryGetComponent(out AniEventControllerBase selectedController);
             if (selectedController == null)
             {
-                Debug.Log("<color=yellow>�ش� ������ ���Ͽ� AniEventController ������Ʈ�� �����ϴ�!</color>");
+                Debug.Log("<color=yellow>해당 프리팹 파일에 AniEventController 컴포넌트가 없습니다!</color>");
                 AniEventToolEditorCache.DestroyImmediate(prefabInstance);
                 Clear();
                 return;
@@ -506,7 +506,7 @@ namespace AniEventTool.Editor
 
             ChangeAniClip();
 #if USE_CHJ_SOUND
-            //���� ���̺� �ε�
+            //사운드 테이블 로드
             if (IsSoundTableLoaded == false)
                 Debug.Log("<color=yellow>No sound table datas to load!</color>");
 #endif
@@ -557,7 +557,7 @@ namespace AniEventTool.Editor
             SelectedController.Editor_ResetTransform();
 
             if (selectedClip == null)
-                Debug.LogError("<color=yellow>Animator�� �ִϸ��̼� Ŭ���� �����ϴ�.</color>");
+                Debug.LogError("<color=yellow>Animator에 애니메이션 클립이 없습니다.</color>");
             else
             {
                 m_State.playSpeed = 1;
@@ -604,7 +604,7 @@ namespace AniEventTool.Editor
             }
             else
             {
-                DisplayDialog.ShowDisplayDialog($"�̸��� {targetBoneKey}, {socketSideKey}�� ������ ���� ã�� �� �����ϴ�!",
+                DisplayDialog.ShowDisplayDialog($"이름에 {targetBoneKey}, {socketSideKey}를 포함한 본을 찾을 수 없습니다!",
                     () =>
                     {
 
@@ -713,9 +713,9 @@ namespace AniEventTool.Editor
                 }
             }
             if(CommonUtil.SaveEventFileToJSON(animInfoList, eventList, path))
-                Debug.Log($"<color=green>�ִϸ��̼� �̺�Ʈ ������ ����Ǿ����ϴ�. {path}</color>");
+                Debug.Log($"<color=green>애니메이션 이벤트 파일이 저장되었습니다. {path}</color>");
             else
-                Debug.LogError($"<color=red>�ִϸ��̼� �̺�Ʈ ���� ���忡 �����߽��ϴ�. {path}</color>");
+                Debug.LogError($"<color=red>애니메이션 이벤트 파일 저장에 실패했습니다. {path}</color>");
 
             AssetDatabase.Refresh();
         }
@@ -734,7 +734,7 @@ namespace AniEventTool.Editor
             bool readJsonResult = CommonUtil.LoadEventDataFromJSON(new JsonObject(file.text), out loadedData);
             if (readJsonResult == false)
             {
-                Debug.LogError("������ �о�� �� �����ϴ�.");
+                Debug.LogError("파일을 읽어올 수 없습니다.");
                 return false;
             }
 

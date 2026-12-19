@@ -147,7 +147,7 @@ namespace AniEventTool.Editor
                 Window.Editor_SaveEventsToJSON();
             }
 
-            //���� Ű
+            //엔터 키
             if (evt.type == EventType.KeyDown && evt.keyCode == KeyCode.Return)
             {
             }

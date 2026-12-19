@@ -97,7 +97,7 @@ namespace AniEventTool
             if (currentDepth == targetDepth)
             {
                 result.Add(current);
-                return; // Ÿ�� ���̿� ���������Ƿ� ������ �� Ž������ ����
+                return; // 타깃 깊이에 도달했으므로 하위로 더 탐색하지 않음
             }
 
             foreach (Transform child in current)
@@ -234,8 +234,8 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// ���ڿ����� toRemove�� ��� �ν��Ͻ��� �����մϴ�.
-        /// �⺻: ��ҹ��� ����(Ordinal).
+        /// 문자열에서 toRemove의 모든 인스턴스를 제거합니다.
+        /// 기본: 대소문자 구분(Ordinal).
         /// </summary>
         public static string RemoveAllOccurrences(this string source, string toRemove, StringComparison comparison = StringComparison.Ordinal)
         {
@@ -289,12 +289,12 @@ namespace AniEventTool
         //type.GetProperty()
 
         /// <summary>
-        /// AppDomain.CurrentDomain�� ��� ������ ������ �˻�
+        /// AppDomain.CurrentDomain의 모든 어셈블리 내에서 검색
         /// </summary>
         /// <param name="type"></param>
         /// <param name="location"></param>
         /// <param name="typeName"></param>
-        /// <param name="ignoreCase"> ��ҹ��� ����?</param>
+        /// <param name="ignoreCase"> 대소문자 무시?</param>
         /// <param name="foundType"></param>
         /// <returns></returns>
         public static bool TryGetType(this Type type, string location, string typeName, bool ignoreCase, out Type foundType)

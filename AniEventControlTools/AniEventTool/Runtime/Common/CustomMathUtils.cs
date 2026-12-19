@@ -114,7 +114,7 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// ��� �̵��� ��
+        /// 등속 이동일 때
         /// </summary>
         /// <param name="speed"></param>
         /// <param name="deltaReduce"></param>
@@ -126,7 +126,7 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// ��� �̵��� ��
+        /// 등감속 이동일 때
         /// </summary>
         /// <param name="speed"></param>
         /// <param name="deltaReduce"></param>
@@ -166,7 +166,7 @@ namespace AniEventTool
         {
             Vector3[] points = new Vector3[2];
 
-            //Y-Axis ĸ��
+            //Y-Axis 캡슐
             Vector3 direction = rotation * Vector3.up;
 
             float halfHeightMinusRadius = (height * 0.5f) - radius;

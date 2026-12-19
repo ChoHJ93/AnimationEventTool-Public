@@ -50,7 +50,7 @@ namespace AniEventTool.Editor
             base.OnInspectorGUI();
             if (AniEventToolWindow.Instance.IsSoundTableLoaded == false)
             {
-                EditorGUILayout.HelpBox("���� ���̺� �����͸� ã�� �� �����ϴ�.", MessageType.Warning);
+                EditorGUILayout.HelpBox("사운드 테이블 데이터를 찾을 수 없습니다.", MessageType.Warning);
                 return;
             }
             EditorGUI.BeginDisabledGroup(tgt.isLocked);
@@ -118,7 +118,7 @@ namespace AniEventTool.Editor
                             continue;
                         }
                     }
-                    if (GUILayout.Button("��", GUILayout.Width(30)))
+                    if (GUILayout.Button("▶", GUILayout.Width(30)))
                     {
                         tgt.Editor_PlayClip(clipElemProp.objectReferenceValue as AudioClip);
                     }

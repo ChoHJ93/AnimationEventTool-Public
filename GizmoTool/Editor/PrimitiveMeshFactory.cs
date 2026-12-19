@@ -1,6 +1,8 @@
 /*
   Project - Unity CJ Lib
             https://github.com/TheAllenChou/unity-cj-lib
+  Copyright (c) 2017 Allen Chou (MIT License)
+  See THIRD_PARTY_NOTICES.md for the full license text.
  */
 
 using System;

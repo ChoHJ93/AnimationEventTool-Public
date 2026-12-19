@@ -1,4 +1,8 @@
-﻿#define PRETTY		//Comment out when you no longer need to read JSON to disable pretty Print system-wide
+﻿// JsonObject is a modified version of JSONObject by Matt Schoen (MIT License).
+// https://github.com/mtschoen/JSONObject
+// Copyright (c) 2010-2019 Matt Schoen. See THIRD_PARTY_NOTICES.md for the full license text.
+
+#define PRETTY		//Comment out when you no longer need to read JSON to disable pretty Print system-wide
 //Using doubles will cause errors in VectorTemplates.cs; Unity speaks floats
 #define USEFLOAT	//Use floats for numbers instead of doubles	(enable if you're getting too many significant digits in string output)
 //#define POOLING	//Currently using a build setting for this one (also it's experimental)
@@ -1447,7 +1451,7 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// �ҷ��� ���� ������Ʈ���� ���̴��� ���������ش�. ������ ����
+        /// 불러온 게임 오브젝트들의 쉐이더를 재지정해준다. 에디터 전용
         /// </summary>
         /// <param name="obj"></param>
         public static void ReassignShader(GameObject obj)

@@ -20,7 +20,7 @@ namespace AniEventTool.SimpleActiveTool.Editor
         public static bool IsOpen => m_Window != null;
         public bool IsFocused => m_Window == EditorWindow.focusedWindow;
 
-        [MenuItem("Tools/���� ������Ʈ On-Off Tool", false)]
+        [MenuItem("Tools/하위 오브젝트 On-Off Tool", false)]
         public static void ShowWindow()
         {
             if (m_Window == null)
@@ -217,7 +217,7 @@ namespace AniEventTool.SimpleActiveTool.Editor
                     AddEventData((float)WindowState.time);
                 }
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button(new GUIContent("Save", "�ִϸ��̼� Ŭ�� ����(*.anim)�� ����˴ϴ�"), GUILayout.MaxWidth(100)))
+                if (GUILayout.Button(new GUIContent("Save", "애니메이션 클립 파일(*.anim)에 저장됩니다"), GUILayout.MaxWidth(100)))
                 {
                     Save();
                 }

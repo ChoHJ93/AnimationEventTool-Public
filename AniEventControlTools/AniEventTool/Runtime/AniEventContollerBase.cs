@@ -41,8 +41,8 @@ namespace AniEventTool
         #endregion
 
         #region Variables for Animations
-        protected int lastStateHash = 0; // ���������� ����� ������Ʈ �ؽ�
-        protected float lastStateTime = 0f; // ���������� ����� ������Ʈ�� ��� �ð�
+        protected int lastStateHash = 0; // 마지막으로 저장된 스테이트 해시
+        protected float lastStateTime = 0f; // 마지막으로 저장된 스테이트의 재생 시간
         protected AnimatorTransitionInfo lastTransitionInfo;
 
         protected Vector3 m_aniStartPos = Vector3.zero;
@@ -103,17 +103,17 @@ namespace AniEventTool
         }
 
         /// <summary>
-        /// ������Ʈ ���� �� �� ȣ��
-        ///  <para>m_CurrentAnimInfo, m_CurrentEventGroup�� ���ŵ� ��</para>
-        ///  <para>�� �������� m_SkillController.GetCurActiveSkill�� �̹� ��� �� ��ų�� �ٲ������</para>
-        ///  <para>* bool isReplay -> ���� ������Ʈ�� �ٽ� ����ϴ� ���� �� true</para>
+        /// 스테이트 변경 될 때 호출
+        ///  <para>m_CurrentAnimInfo, m_CurrentEventGroup도 갱신된 후</para>
+        ///  <para>이 시점에서 m_SkillController.GetCurActiveSkill은 이미 사용 할 스킬로 바뀌어있음</para>
+        ///  <para>* bool isReplay -> 동일 스테이트를 다시 재생하는 것일 때 true</para>
         /// </summary>
         public UnityAction<eAniStateExitType> OnAniStateChange { get; set; }
         public UnityAction<float> OnAniSpeedChange { get; set; }
         #endregion
 
         #region Variables for EffectEvent
-        //���� pooling �� ����
+        //따로 pooling 및 관리
         protected const int effectInitCount = 2;
         protected const int effectMaxCount = 5;
         protected Dictionary<string, Stack<EffectEventComponent>> m_dicEffectPool = new Dictionary<string, Stack<EffectEventComponent>>();

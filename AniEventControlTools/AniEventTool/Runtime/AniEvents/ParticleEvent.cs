@@ -16,7 +16,7 @@ namespace AniEventTool
     [System.Serializable]
     public class ParticleEvent : AniEventBase
     {
-        //���� pooling �� ����
+        //따로 pooling 및 관리
         protected const int effectInitCount = 2;
         protected const int effectMaxCount = 5;
 
@@ -147,12 +147,12 @@ namespace AniEventTool
                 prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets" + path);
                 if (prefab == null)
                 {
-                    Debug.LogError("��ƼŬ ������ �ε��� �� �����ϴ�. " + effPath + effName);
+                    Debug.LogError("파티클 파일을 로드할 수 없습니다. " + effPath + effName);
                     return false;
                 }
                 if (!HasEffectComponent(prefab))
                 {
-                    Debug.LogError("ParticleSystem �Ǵ� VisualEffect ������Ʈ�� ã�� �� �����ϴ�. " + effPath + effName);
+                    Debug.LogError("ParticleSystem 또는 VisualEffect 컴포넌트를 찾을 수 없습니다. " + effPath + effName);
                     return false;
                 }
                 return true;
@@ -163,12 +163,12 @@ namespace AniEventTool
                 GameObject effectPrefab = Resources.Load<GameObject>(effPath + effName);
                 if (effectPrefab == null)
                 {
-                    Debug.LogError("��ƼŬ ������ �ε��� �� �����ϴ�. " + effPath + effName);
+                    Debug.LogError("파티클 파일을 로드할 수 없습니다. " + effPath + effName);
                     return false;
                 }
                 if (!HasEffectComponent(effectPrefab))
                 {
-                    Debug.LogError("ParticleSystem �Ǵ� VisualEffect ������Ʈ�� ã�� �� �����ϴ�. " + effPath + effName);
+                    Debug.LogError("ParticleSystem 또는 VisualEffect 컴포넌트를 찾을 수 없습니다. " + effPath + effName);
                     return false;
                 }
 

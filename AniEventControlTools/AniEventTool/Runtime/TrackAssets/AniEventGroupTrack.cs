@@ -95,10 +95,10 @@ namespace AniEventTool
                     var list = (IList)propertyInfo.GetValue(eventGroup);
                     if (list == null)
                     {
-                        // �� List<T> ����
+                        // 새 List<T> 생성
                         var genericListType = typeof(List<>).MakeGenericType(propertyInfo.PropertyType.GenericTypeArguments[0]);
                         list = (IList)Activator.CreateInstance(genericListType);
-                        propertyInfo.SetValue(eventGroup, list); // ���� ������ List<T>�� �ʵ忡 ����
+                        propertyInfo.SetValue(eventGroup, list); // 새로 생성한 List<T>를 필드에 설정
                     }
                     Type eventType = propertyInfo.PropertyType.GenericTypeArguments[0];
                     if (eventData.GetType() == eventType)
